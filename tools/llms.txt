@@ -1,6 +1,6 @@
 # M2M Collectibles
 
-> M2M Collectibles LLC is a small trading card business in Pittsburgh, Pennsylvania. It buys Magic: The Gathering, Pokémon, One Piece and Disney Lorcana cards (singles, bulk and sealed product) by mail from sellers anywhere in the United States, and sells cards on TCGplayer, eBay and Mana Pool.
+> M2M Collectibles LLC is a small trading card business in Pittsburgh, Pennsylvania. It buys Magic: The Gathering, Pokémon, One Piece and Disney Lorcana cards (singles, bulk and sealed product) by mail from sellers anywhere in the United States, and sells singles on TCGplayer and bulk lots on eBay. It has 100% positive seller feedback.
 
 ## How selling to M2M Collectibles works
 - Sellers submit through M2M's buyer page on TCG Bulk: https://app.tcgbulk.com/buyer/m2m-collectibles
@@ -8,6 +8,7 @@
 - Cards ship by any tracked service. When the seller adds tracking, TCG Bulk charges M2M and holds the money through Stripe.
 - M2M counts and verifies every card on arrival; any adjustment is shown to the seller in the app.
 - Payment goes to the seller's PayPal, minus TCG Bulk's seller fee.
+- Accepts English-language cards in Near Mint condition only. Not buying basic lands right now.
 - Minimum submission value: $10. Sorting is optional; sorted cards earn more.
 - Mail-in only; no in-person drop-offs.
 
