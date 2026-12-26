@@ -20,9 +20,12 @@ DOMAIN = "https://m2mcollectibles.com"
 
 # ---- Settings Mark can change -------------------------------------------
 GA_ID = ""            # Google Analytics 4 measurement ID, e.g. "G-ABC123". Empty = no analytics.
-FORM_ACTION = "TODO-MARK-FORM-URL"     # contact form endpoint from the form service
-SIGNUP_ACTION = "TODO-MARK-SIGNUP-URL" # email signup endpoint
-FORM_SERVICE_NAME = "TODO-MARK-FORM-SERVICE"
+# Forms go through Web3Forms, which emails each submission to support@m2mcollectibles.com.
+# The access key is public by design (it sits in the page code); it only lets forms send to that inbox.
+FORM_ACTION = "https://api.web3forms.com/submit"
+SIGNUP_ACTION = FORM_ACTION
+FORM_KEY = "4d0e141e-6127-4bf7-bfe3-457f39cb428e"
+FORM_SERVICE_NAME = "Web3Forms"
 # Write the CNAME file (m2mcollectibles.com) only once the domain is ready to move.
 # While False, the site previews at the github.io address without redirecting to the old Shopify site.
 DOMAIN_LIVE = False
@@ -192,13 +195,16 @@ def layout(meta, body, url):
       </div>
       <div>
         <div class="signup-title" id="signup-title">Get notified when our buy rates go up</div>
-        <form class="signup" action="{SIGNUP_ACTION}" method="POST" aria-labelledby="signup-title">
-          <label class="hp" for="signup-company">Leave this empty</label>
-          <input class="hp" id="signup-company" name="_gotcha" tabindex="-1" autocomplete="off">
+        <form class="signup" action="{SIGNUP_ACTION}" method="POST" aria-labelledby="signup-title" data-ajax data-ok="Thanks! We'll email you when our buy rates go up.">
+          <input type="hidden" name="access_key" value="{FORM_KEY}">
+          <input type="hidden" name="subject" value="New buy-rate signup from m2mcollectibles.com">
+          <input type="hidden" name="from_name" value="M2M website signup">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="hp" for="signup-email">Email address</label>
           <input id="signup-email" type="email" name="email" placeholder="Email address" required autocomplete="email">
           <button class="btn" type="submit">Sign up</button>
         </form>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </div>
     </div>
     <nav class="footer-links" aria-label="Footer">{footer_links}</nav>
@@ -217,6 +223,7 @@ def fill(body):
     return (body.replace("{{TCGBULK}}", TCGBULK)
                 .replace("{{TCGBULK_SINGLES}}", TCGBULK_SINGLES)
                 .replace("{{FORM_ACTION}}", FORM_ACTION)
+                .replace("{{FORM_KEY}}", FORM_KEY)
                 .replace("{{FORM_SERVICE}}", FORM_SERVICE_NAME)
                 .replace("{{ANALYTICS}}",
                          "We use Google Analytics to count visits and see which pages are read. It sets cookies and "
