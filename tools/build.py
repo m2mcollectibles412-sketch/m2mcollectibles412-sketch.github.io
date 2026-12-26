@@ -30,7 +30,7 @@ FORM_SERVICE_NAME = "Web3Forms"
 # While False, the site previews at the github.io address without redirecting to the old Shopify site.
 DOMAIN_LIVE = True
 TCGBULK = "https://app.tcgbulk.com/buyer/m2m-collectibles?utm_source=website"
-TCGBULK_SINGLES = "https://app.tcgbulk.com/buyer/m2m-collectibles?tab=singles&utm_source=website"
+TCGBULK_SINGLES = "https://app.tcgbulk.com/buyer/m2m-collectibles?tab=singles&view=grid&utm_source=website"
 # --------------------------------------------------------------------------
 
 NAV = [
