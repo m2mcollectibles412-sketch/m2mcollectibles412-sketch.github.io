@@ -48,12 +48,11 @@ li { margin-bottom: .35em; }
 .nav a, .nav summary { color: var(--text); text-decoration: none; font-size: .95rem; cursor: pointer; }
 .nav a:hover, .nav summary:hover { color: var(--gold); }
 .nav a[aria-current="page"] { color: var(--gold); }
-.nav .buy-link { color: var(--gold); font-weight: 600; }
 .nav details { position: relative; }
 .nav summary { list-style: none; }
 .nav summary::-webkit-details-marker { display: none; }
 .nav summary::after { content: " \25BE"; font-size: .8em; }
-.nav details ul { display: block; position: absolute; right: 0; top: 140%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 220px; }
+.nav details ul { display: block; position: absolute; left: 0; top: 140%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 220px; }
 .nav details li { margin: 6px 0; }
 
 /* Mobile nav: collapsed only when JS is running */
@@ -154,3 +153,25 @@ button.btn { cursor: pointer; font: inherit; font-weight: 700; }
 .copy a { color: var(--gold); }
 .form-status { color: var(--gold-soft); margin-top: 10px; min-height: 1.2em; }
 .site-footer .form-status { font-size: .95rem; }
+
+/* Audit additions */
+.btn-small { padding: 9px 16px; font-size: .9rem; letter-spacing: .02em; }
+.nav .nav-cta a.btn { color: #141414; }
+@media (min-width: 900px) { .nav ul { gap: 4px 20px; } .nav-cta { margin-left: 6px; } }
+.cta-band { margin-top: 48px; padding: 44px 0; text-align: center; border-top: 1px solid var(--gold);
+  background: radial-gradient(ellipse at 50% 140%, rgba(205,169,74,.22), transparent 65%), #141416; }
+.cta-band h2 { margin-top: 0; }
+.cta-band p { max-width: 620px; margin: 0 auto; }
+.related { margin-top: 8px; }
+.related h2 { font-size: 1.3rem; }
+.chip-row.left { justify-content: flex-start; }
+.footer-links.small { font-size: .85rem; margin-top: 6px; }
+.why { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 20px 0 8px; }
+@media (min-width: 760px) { .why { grid-template-columns: repeat(2, 1fr); } }
+.why div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.why h3 { color: var(--gold); margin: 0 0 .35em; }
+.why p { margin: 0; }
+.facts { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+.facts dt { color: var(--gold); font-weight: 700; margin-top: 10px; }
+.facts dd { margin: 0; }
+.hero .sub { color: var(--gold-soft); font-weight: 600; margin-top: 10px; }

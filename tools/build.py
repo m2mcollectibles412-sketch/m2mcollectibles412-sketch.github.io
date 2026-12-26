@@ -34,21 +34,32 @@ TCGBULK_SINGLES = "https://app.tcgbulk.com/buyer/m2m-collectibles?tab=singles&ut
 # --------------------------------------------------------------------------
 
 NAV = [
-    ("Home", "/"),
+    ("Sell Your Cards", [
+        ("Sell Your Singles", "/pages/sell-singles"),
+        ("Sell Your Bulk", "/pages/sell-bulk"),
+        ("Sell Your Sealed", "/pages/sell-sealed"),
+        ("Sell Pokémon Cards", "/pages/sell-pokemon-cards-pittsburgh"),
+        ("Sell Magic Cards", "/pages/sell-magic-cards-pittsburgh"),
+        ("Sell One Piece Cards", "/pages/sell-one-piece-cards-pittsburgh"),
+        ("Sell Lorcana Cards", "/pages/sell-lorcana-cards-pittsburgh"),
+    ]),
+    ("How It Works", "/pages/how-it-works"),
+    ("Selling Guides", "/blogs/news"),
+    ("Shop Our Stores", "/pages/buy-from-us"),
+    ("About Us", "/pages/about-us"),
+    ("Contact", "/pages/contact"),
+]
+
+FOOTER_SELL = [
     ("Sell Your Singles", "/pages/sell-singles"),
     ("Sell Your Bulk", "/pages/sell-bulk"),
     ("Sell Your Sealed", "/pages/sell-sealed"),
-    ("Buy Cards From Us", "/pages/buy-from-us"),
+    ("Sell Pokémon Cards", "/pages/sell-pokemon-cards-pittsburgh"),
+    ("Sell Magic Cards", "/pages/sell-magic-cards-pittsburgh"),
+    ("Sell One Piece Cards", "/pages/sell-one-piece-cards-pittsburgh"),
+    ("Sell Lorcana Cards", "/pages/sell-lorcana-cards-pittsburgh"),
     ("How It Works", "/pages/how-it-works"),
-    ("About Us", "/pages/about-us"),
-    ("Contact", "/pages/contact"),
-    ("Sell by Game", [
-        ("Pokémon", "/pages/sell-pokemon-cards-pittsburgh"),
-        ("Magic: The Gathering", "/pages/sell-magic-cards-pittsburgh"),
-        ("One Piece", "/pages/sell-one-piece-cards-pittsburgh"),
-        ("Disney Lorcana", "/pages/sell-lorcana-cards-pittsburgh"),
-    ]),
-    ("Blog", "/blogs/news"),
+    ("Selling Guides", "/blogs/news"),
 ]
 
 FOOTER_LINKS = [
@@ -58,7 +69,7 @@ FOOTER_LINKS = [
     ("Terms of Service", "/policies/terms-of-service"),
     ("Shipping Policy", "/policies/shipping-policy"),
     ("About Us", "/pages/about-us"),
-    ("Blog", "/blogs/news"),
+    ("Shop Our Stores", "/pages/buy-from-us"),
 ]
 
 ORG_JSONLD = {
@@ -72,9 +83,25 @@ ORG_JSONLD = {
     "telephone": "+1-412-357-6076",
     "address": {"@type": "PostalAddress", "addressLocality": "Pittsburgh",
                 "addressRegion": "PA", "addressCountry": "US"},
-    "areaServed": "US",
-    "sameAs": ["https://x.com/M2M_Shop_412"],
+    "areaServed": {"@type": "Country", "name": "United States"},
+    "description": ("M2M Collectibles LLC is a Pittsburgh, Pennsylvania card business that buys Magic: The Gathering, "
+                    "Pokémon, One Piece and Disney Lorcana cards (singles, bulk and sealed product) by mail from "
+                    "sellers anywhere in the US, through its TCG Bulk buyer page, and pays by PayPal."),
+    "knowsAbout": ["Magic: The Gathering", "Pokémon Trading Card Game", "One Piece Card Game", "Disney Lorcana",
+                   "Selling trading cards", "Bulk trading cards"],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer support",
+                     "email": "support@m2mcollectibles.com", "telephone": "+1-412-357-6076",
+                     "areaServed": "US", "availableLanguage": "English"},
+    "sameAs": ["https://x.com/M2M_Shop_412",
+               "https://www.tcgplayer.com/sellers/M2M-COLLECTIBLES/ea5ffd9f/feedback",
+               "https://www.ebay.com/str/m2mcollectibles",
+               "https://manapool.com/shop/m2mcollectibles"],
 }
+
+WEBSITE_JSONLD = {"@context": "https://schema.org", "@type": "WebSite", "name": "M2M Collectibles",
+                  "url": DOMAIN + "/", "publisher": {"@type": "Organization", "name": "M2M Collectibles LLC"}}
+
+TITLES = {}  # url -> short page name, filled in main() for related links and breadcrumbs
 
 
 def esc(s):
@@ -109,10 +136,62 @@ def nav_html(current):
                 for l, h in target)
             items.append(f'<li><details><summary>{esc(label)}</summary><ul>{sub}</ul></details></li>')
         else:
-            cls = ' class="buy-link"' if target == "/pages/buy-from-us" else ""
             cur = ' aria-current="page"' if target == current else ""
-            items.append(f'<li><a href="{target}"{cls}{cur}>{esc(label)}</a></li>')
+            items.append(f'<li><a href="{target}"{cur}>{esc(label)}</a></li>')
+    items.append(f'<li class="nav-cta"><a class="btn btn-small" href="{TCGBULK}">Sell your cards</a></li>')
     return "<ul>" + "".join(items) + "</ul>"
+
+
+def strip_tags(t):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+
+def faq_jsonld(body):
+    """Builds FAQPage data from every <div class="faq"> block (h3 question, following p answer)."""
+    qa = []
+    for block in re.findall(r'<div class="faq">(.*?)</div>', body, re.S):
+        for q, a in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", block, re.S):
+            qa.append({"@type": "Question", "name": strip_tags(q),
+                       "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}})
+    if not qa:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
+def crumbs_jsonld(url, name):
+    if url == "/":
+        return ""
+    items = [("Home", "/")]
+    if url.startswith("/blogs/news/"):
+        items.append(("Selling Guides", "/blogs/news"))
+    items.append((name, url))
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": DOMAIN + u}
+                                for i, (n, u) in enumerate(items)]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
+def related_html(meta):
+    urls = [u.strip() for u in meta.get("related", "").split(",") if u.strip()]
+    if not urls:
+        return ""
+    links = "".join(f'<a class="chip" href="{u}">{esc(TITLES.get(u, u))}</a>' for u in urls)
+    return f'<div class="wrap related"><h2>Keep reading</h2><div class="chip-row left">{links}</div></div>'
+
+
+def cta_html(meta):
+    kind = meta.get("cta", "sell")
+    if kind == "none":
+        return ""
+    if kind == "buyer":
+        return ('<section class="cta-band"><div class="wrap"><h2>Selling cards instead?</h2>'
+                '<p>We buy Magic, Pokémon, One Piece and Disney Lorcana singles, bulk and sealed, by mail from anywhere in the US.</p>'
+                f'<div class="btn-row center"><a class="btn" href="{TCGBULK}">See our buy rates</a></div></div></section>')
+    return ('<section class="cta-band"><div class="wrap"><h2>Ready to sell your cards?</h2>'
+            '<p>See today\'s rates, enter your cards and get your offer before you ship anything. Mail-in from anywhere in the US.</p>'
+            f'<div class="btn-row center"><a class="btn" href="{TCGBULK}">See our buy rates</a>'
+            '<a class="btn btn-outline" href="/pages/how-it-works">How it works</a></div></div></section>')
 
 
 def ga_snippet():
@@ -132,7 +211,8 @@ def layout(meta, body, url):
     og_type = "article" if meta.get("type") == "article" else "website"
     jsonld = ""
     if url == "/":
-        jsonld = f'<script type="application/ld+json">{json.dumps(ORG_JSONLD, ensure_ascii=False)}</script>'
+        jsonld = (f'<script type="application/ld+json">{json.dumps(ORG_JSONLD, ensure_ascii=False)}</script>'
+                  f'<script type="application/ld+json">{json.dumps(WEBSITE_JSONLD, ensure_ascii=False)}</script>')
     if meta.get("type") == "article":
         art = {
             "@context": "https://schema.org", "@type": "BlogPosting",
@@ -143,8 +223,11 @@ def layout(meta, body, url):
             "mainEntityOfPage": canonical,
         }
         jsonld = f'<script type="application/ld+json">{json.dumps(art, ensure_ascii=False)}</script>'
+    if meta.get("noindex") != "yes":
+        jsonld += faq_jsonld(body) + crumbs_jsonld(url, TITLES.get(url, title))
     year = datetime.date.today().year
     footer_links = " · ".join(f'<a href="{h}">{esc(l)}</a>' for l, h in FOOTER_LINKS)
+    footer_sell = " · ".join(f'<a href="{h}">{esc(l)}</a>' for l, h in FOOTER_SELL)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -159,8 +242,11 @@ def layout(meta, body, url):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{DOMAIN}/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{DOMAIN}/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M2M Collectibles: we buy Magic, Pokémon, One Piece and Lorcana cards">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@M2M_Shop_412">
 <meta name="theme-color" content="#111112">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -184,6 +270,8 @@ def layout(meta, body, url):
 </header>
 <main id="main">
 {body.strip()}
+{related_html(meta)}
+{cta_html(meta)}
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -207,7 +295,8 @@ def layout(meta, body, url):
         <p class="form-status" role="status" aria-live="polite"></p>
       </div>
     </div>
-    <nav class="footer-links" aria-label="Footer">{footer_links}</nav>
+    <nav class="footer-links" aria-label="Selling">{footer_sell}</nav>
+    <nav class="footer-links small" aria-label="Footer">{footer_links}</nav>
     <div class="copy">
       <span>© {year} M2M Collectibles LLC</span>
       <a href="https://x.com/M2M_Shop_412" rel="me noopener">M2M on X</a>
@@ -236,6 +325,9 @@ def fill(body):
 def main():
     pages = []
     for path in sorted(SRC.rglob("*.html")):
+        meta, _ = parse(path)
+        TITLES[url_for(path.relative_to(SRC))] = meta.get("name") or meta["title"].split(" | ")[0]
+    for path in sorted(SRC.rglob("*.html")):
         rel = path.relative_to(SRC)
         meta, body = parse(path)
         url = url_for(rel)
@@ -252,7 +344,12 @@ def main():
         sm.append(f"  <url><loc>{DOMAIN}{url}</loc><lastmod>{lastmod}</lastmod></url>")
     sm.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        "# Search engines and AI assistants are welcome to read this whole site.\n"
+        f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    llms = ROOT / "tools" / "llms.txt"
+    if llms.exists():
+        (OUT / "llms.txt").write_text(llms.read_text(encoding="utf-8"), encoding="utf-8")
     cname = OUT / "CNAME"
     if DOMAIN_LIVE:
         cname.write_text("m2mcollectibles.com\n", encoding="utf-8")

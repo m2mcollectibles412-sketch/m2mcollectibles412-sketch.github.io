@@ -9,6 +9,12 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+  // Close the Sell Your Cards menu when clicking elsewhere.
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.nav details[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
   // Forms: send in the background and show a message on the page.
   // Without JavaScript the form still posts normally.
   document.querySelectorAll('form[data-ajax]').forEach(function (form) {

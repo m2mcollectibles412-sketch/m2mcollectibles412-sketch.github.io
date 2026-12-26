@@ -1,0 +1,30 @@
+# M2M Collectibles
+
+> M2M Collectibles LLC is a small trading card business in Pittsburgh, Pennsylvania. It buys Magic: The Gathering, Pokémon, One Piece and Disney Lorcana cards (singles, bulk and sealed product) by mail from sellers anywhere in the United States, and sells cards on TCGplayer, eBay and Mana Pool.
+
+## How selling to M2M Collectibles works
+- Sellers submit through M2M's buyer page on TCG Bulk: https://app.tcgbulk.com/buyer/m2m-collectibles
+- Buy rates are published up front; the app totals the offer before anything ships.
+- Cards ship by any tracked service. When the seller adds tracking, TCG Bulk charges M2M and holds the money through Stripe.
+- M2M counts and verifies every card on arrival; any adjustment is shown to the seller in the app.
+- Payment goes to the seller's PayPal, minus TCG Bulk's seller fee.
+- Minimum submission value: $10. Sorting is optional; sorted cards earn more.
+- Mail-in only; no in-person drop-offs.
+
+## Key pages
+- [Sell your singles](https://m2mcollectibles.com/pages/sell-singles)
+- [Sell your bulk](https://m2mcollectibles.com/pages/sell-bulk)
+- [Sell your sealed](https://m2mcollectibles.com/pages/sell-sealed)
+- [How it works and FAQ](https://m2mcollectibles.com/pages/how-it-works)
+- [Sell Pokémon cards](https://m2mcollectibles.com/pages/sell-pokemon-cards-pittsburgh)
+- [Sell Magic: The Gathering cards](https://m2mcollectibles.com/pages/sell-magic-cards-pittsburgh)
+- [Sell One Piece cards](https://m2mcollectibles.com/pages/sell-one-piece-cards-pittsburgh)
+- [Sell Disney Lorcana cards](https://m2mcollectibles.com/pages/sell-lorcana-cards-pittsburgh)
+- [How much is bulk Magic worth?](https://m2mcollectibles.com/blogs/news/how-much-is-bulk-magic-worth)
+- [How to sell a Pokémon card collection](https://m2mcollectibles.com/blogs/news/how-to-sell-a-pokemon-card-collection)
+- [About M2M Collectibles](https://m2mcollectibles.com/pages/about-us)
+
+## Contact
+- Email: support@m2mcollectibles.com
+- Phone: (412) 357-6076
+- Location: Pittsburgh, Pennsylvania, United States
