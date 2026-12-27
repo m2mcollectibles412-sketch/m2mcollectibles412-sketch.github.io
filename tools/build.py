@@ -7,6 +7,7 @@ Output: docs/  (plain HTML, served by GitHub Pages from the main branch /docs fo
 Run:  python3 -I tools/build.py
 """
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -103,6 +104,11 @@ WEBSITE_JSONLD = {"@context": "https://schema.org", "@type": "WebSite", "name": 
 
 TITLES = {}  # url -> short page name, filled in main() for related links and breadcrumbs
 
+
+
+def asset_ver(name):
+    """Short content hash so browsers and Cloudflare fetch a changed file right away."""
+    return hashlib.sha1((OUT / "assets" / name).read_bytes()).hexdigest()[:8]
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -251,9 +257,9 @@ def layout(meta, body, url):
 <meta name="theme-color" content="#111112">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={asset_ver("site.css")}">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={asset_ver("site.js")}" defer></script>
 {ga_snippet()}
 {jsonld}
 {extra_head}
