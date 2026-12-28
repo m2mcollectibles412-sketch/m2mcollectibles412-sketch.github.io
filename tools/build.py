@@ -356,6 +356,11 @@ def main():
     llms = ROOT / "tools" / "llms.txt"
     if llms.exists():
         (OUT / "llms.txt").write_text(llms.read_text(encoding="utf-8"), encoding="utf-8")
+    # IndexNow key file, so Bing and other engines accept our "page changed" pings.
+    ink = ROOT / "tools" / "indexnow-key.txt"
+    if ink.exists():
+        key = ink.read_text(encoding="utf-8").strip()
+        (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
     cname = OUT / "CNAME"
     if DOMAIN_LIVE:
         cname.write_text("m2mcollectibles.com\n", encoding="utf-8")
